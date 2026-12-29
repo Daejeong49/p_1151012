@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>小寶貝基金｜ATM 操作台</title>
+  <link rel="stylesheet" href="/atm.css">
+</head>
+<body>
+  <main class="atm-shell">
+    <section class="atm-machine" aria-label="ATM 操作台">
+      <header class="machine-header">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div><p class="eyebrow">LITTLE TREASURE FUND · SECURE ATM</p><h1>小寶貝基金</h1></div>
+        <div class="status-light"><i></i><span id="connectionStatus">請先登入</span></div>
+      </header>
+      <div class="machine-grid">
+        <aside class="menu-panel" aria-label="ATM 功能選單">
+          <p class="panel-label">銀行服務選單</p>
+          <button class="menu-button" data-operation="balance" type="button" disabled><span class="menu-icon">◉</span><span><b>查詢餘額</b><small>查看目前帳戶餘額</small></span></button>
+          <button class="menu-button" data-operation="deposit" type="button" disabled><span class="menu-icon">↗</span><span><b>存款</b><small>將金額存入帳戶</small></span></button>
+          <button class="menu-button" data-operation="withdraw" type="button" disabled><span class="menu-icon">↙</span><span><b>提款</b><small>從帳戶提領金額</small></span></button>
+          <button class="menu-button" data-operation="password" type="button" disabled><span class="menu-icon">⌁</span><span><b>修改密碼</b><small>更新帳戶登入密碼</small></span></button>
+          <button class="menu-button" data-operation="accounts" type="button"><span class="menu-icon">＋</span><span><b>開戶</b><small>建立新的 ATM 帳戶</small></span></button>
+          <div class="security-note"><span>🐾</span><p>安全提示：密碼不會保存<br>登入狀態只保留於本頁</p></div>
+          <button id="sidebarLogoutButton" class="logout-button" type="button" disabled>登出目前帳戶</button>
+        </aside>
+        <section class="screen-panel">
+          <div class="screen-topline"><span id="screenMode">AUTHENTICATION</span><span id="screenOnline">● READY</span></div>
+          <div class="screen-content">
+            <div id="loginView">
+              <p class="screen-kicker">SECURE LOGIN</p><h2>登入 ATM</h2><p class="screen-hint">登入一次後，查詢餘額、存款、提款與修改密碼都不需要重複輸入帳密。</p>
+              <form id="loginForm" autocomplete="off" novalidate>
+                <div class="field-group"><label for="loginAccount">帳號 <span>3–8 位英數字或底線</span></label><input id="loginAccount" type="text" inputmode="text" minlength="3" maxlength="8" pattern="[A-Za-z0-9_]{3,8}" autocomplete="off" spellcheck="false" required></div>
+                <div class="field-group"><label for="loginPassword">密碼 <span>8–16 位英數字或底線</span></label><input id="loginPassword" type="password" minlength="8" maxlength="16" pattern="[A-Za-z0-9_]{8,16}" autocomplete="new-password" required></div>
+                <button id="loginButton" class="submit-button" type="submit"><span>登入並開始</span><b>→</b></button>
+                <button id="accountModeButton" class="text-button" type="button">尚未有帳戶？立即開戶</button>
+              </form>
+              <div id="loginResult" class="result-panel" role="status" aria-live="polite"><div class="result-icon">i</div><div><strong>等待登入</strong><p>請輸入帳號與密碼開始使用。</p></div></div>
+            </div>
+            <div id="consoleView" hidden>
+              <div class="session-bar"><span>已登入帳號　<strong id="sessionAccount"></strong></span><button id="logoutButton" type="button">登出</button></div>
+              <p class="screen-kicker">LOCAL ATM SERVICE</p><h2 id="operationTitle">查詢帳戶餘額</h2><p id="operationHint" class="screen-hint">取得後端目前記錄的餘額。</p>
+              <form id="atmForm" autocomplete="off" novalidate>
+                <div class="field-group optional-field" id="amountField"><label for="amount">金額 <span>最多兩位小數</span></label><div class="amount-input"><b>NT$</b><input id="amount" name="amount" type="number" inputmode="decimal" min="0.01" max="99999999.99" step="0.01" placeholder="0.00"></div></div>
+                <div class="field-group optional-field" id="newPasswordField"><label for="newPassword">新密碼 <span>8–16 位英數字或底線</span></label><input id="newPassword" name="newPassword" type="password" minlength="8" maxlength="16" pattern="[A-Za-z0-9_]{8,16}" autocomplete="new-password"></div>
+                <button id="submitButton" class="submit-button" type="submit"><span>查詢餘額</span><b>→</b></button>
+              </form>
+              <div id="result" class="result-panel" role="status" aria-live="polite"><div class="result-icon">i</div><div><strong>準備就緒</strong><p>請選擇服務並送出。</p></div></div>
+            </div>
+          </div>
+          <footer class="screen-footer"><span>🐾 小寶貝基金 ATM</span><span>資料由 Spring Boot API 即時回傳</span></footer>
+        </section>
+      </div>
+    </section>
+    <p class="page-caption">p_1151012 / ATM REST API 展示介面</p>
+  </main>
+  <script src="/atm.js"></script>
+</body>
+</html>
